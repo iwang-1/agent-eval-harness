@@ -1,4 +1,4 @@
-# agent-harness
+# agent-eval-harness
 
 Reliability tooling around coding/long-horizon agents. The model is a plain callable, so everything here is testable without an LLM.
 
