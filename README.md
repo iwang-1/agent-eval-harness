@@ -2,10 +2,10 @@
 
 Reliability tooling around coding/long-horizon agents. The model is a plain callable, so everything here is testable without an LLM.
 
-- **Checkpointed runs (`state.py`)** — every step is written to SQLite before the next model call; after a crash a fresh process resumes from the last completed step and does not re-execute tools whose results are recorded.
-- **Bug-replay eval loop (`evalloop.py`)** — builds tasks from a repo's own history: the parent of a fix commit plus the tests that commit added. A task is excluded unless it fails before the agent runs. `evaluate()` scores agent configs on the valid tasks.
-- **Large-diff splitter (`diffsplit.py`)** — splits a unified diff into small review pieces, keeping nearby/same-function hunks together; the test checks every hunk is covered exactly once and that applying the pieces in order with `git apply` reproduces the full diff's final tree.
-- **Claim-vs-evidence guard (`verify.py`)** — if an agent's final message claims success ("all tests pass", "fixed"), re-runs the tests and flags a confident-but-wrong claim.
+- **Checkpointed runs (`state.py`)** - every step is written to SQLite before the next model call; after a crash a fresh process resumes from the last completed step and does not re-execute tools whose results are recorded.
+- **Bug-replay eval loop (`evalloop.py`)** - builds tasks from a repo's own history: the parent of a fix commit plus the tests that commit added. A task is excluded unless it fails before the agent runs. `evaluate()` scores agent configs on the valid tasks.
+- **Large-diff splitter (`diffsplit.py`)** - splits a unified diff into small review pieces, keeping nearby/same-function hunks together; the test checks every hunk is covered exactly once and that applying the pieces in order with `git apply` reproduces the full diff's final tree.
+- **Claim-vs-evidence guard (`verify.py`)** - if an agent's final message claims success ("all tests pass", "fixed"), re-runs the tests and flags a confident-but-wrong claim.
 
 ```
 python -m venv .venv && .venv/bin/pip install pytest && .venv/bin/pytest    # 5 tests, ~4 s

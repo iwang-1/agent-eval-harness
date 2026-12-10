@@ -1,5 +1,4 @@
-"""Checkpointed agent loop. Every step is recorded in SQLite *before* the next model call, so a crashed run resumes
-from its last completed step and never re-executes a tool whose result is already recorded."""
+"""Checkpointed agent loop."""
 import json, sqlite3
 
 

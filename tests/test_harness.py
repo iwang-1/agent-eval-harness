@@ -6,7 +6,6 @@ from agent_harness import evalloop, diffsplit, verify
 def sh(c, cwd): return subprocess.run(c, cwd=cwd, shell=True, capture_output=True, text=True, check=True).stdout
 
 
-# ---- checkpoint / resume -------------------------------------------------
 def test_resume_does_not_repeat_completed_tools(tmp_path):
     db = str(tmp_path / "runs.db")
     calls = []
@@ -23,7 +22,6 @@ def test_resume_does_not_repeat_completed_tools(tmp_path):
     assert calls == [1, 2, 3]                                                   # 1 and 2 were NOT re-executed
 
 
-# ---- eval loop over real git history -------------------------------------
 @pytest.fixture
 def repo(tmp_path):
     r = str(tmp_path / "repo"); os.makedirs(r)
@@ -75,7 +73,6 @@ def test_task_whose_test_already_passes_is_excluded(repo):
     assert evalloop.run_task(repo, empty, blind_agent) == {"valid": False, "passed": None}
 
 
-# ---- diff splitting -------------------------------------------------------
 def test_split_pieces_cover_every_hunk_and_apply_in_order(tmp_path):
     r = str(tmp_path / "r"); os.makedirs(r)
     sh("git init -q -b main && git config user.email a@b.c && git config user.name t", r)
@@ -99,7 +96,6 @@ def test_split_pieces_cover_every_hunk_and_apply_in_order(tmp_path):
     assert {f: open(f"{r}/{f}").read() for f in expected} == expected                 # same final tree as the full diff
 
 
-# ---- claim verification ---------------------------------------------------
 def test_confident_wrong_claim_is_flagged(repo):
     work = repo
     sh("git checkout -q HEAD~1", work)                       # state where test_mul fails once its test is present

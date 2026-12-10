@@ -1,5 +1,4 @@
-"""Replay real bug-fix commits from a repo's history against different agent configs.
-Task = parent of a fix commit, with the tests the fix added/changed applied. A task is only valid if it fails before the agent runs."""
+"""Replay real bug-fix commits from a repo's history against different agent configs. Task = parent of a fix commit, with the tests the fix added/changed applied."""
 import subprocess, tempfile, shutil, os
 from dataclasses import dataclass
 

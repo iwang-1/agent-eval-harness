@@ -1,5 +1,4 @@
-"""Split a large unified diff into small, independently applicable review pieces.
-Hunks in the same file that are close together (or under the same enclosing function) stay together."""
+"""Split a large unified diff into small, independently applicable review pieces."""
 import re
 from dataclasses import dataclass, field
 
