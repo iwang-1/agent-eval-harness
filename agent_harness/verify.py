@@ -1,5 +1,8 @@
 """Claim-vs-evidence guard: when an agent says the work is done/passing, re-run the check and flag a mismatch."""
 import re, subprocess
+import os
+# test runs edit files within the same second as a failing run; stale .pyc would hide the edit
+os.environ.setdefault("PYTHONDONTWRITEBYTECODE", "1")
 
 CLAIM = re.compile(r"\b(all tests pass(ed|ing)?|tests? (now )?pass(es|ed)?|fixed|no regressions?)\b", re.I)
 

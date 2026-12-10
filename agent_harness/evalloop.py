@@ -1,5 +1,8 @@
 """Replay real bug-fix commits from a repo's history against different agent configs. Task = parent of a fix commit, with the tests the fix added/changed applied."""
 import subprocess, tempfile, shutil, os
+import os
+# test runs edit files within the same second as a failing run; stale .pyc would hide the edit
+os.environ.setdefault("PYTHONDONTWRITEBYTECODE", "1")
 from dataclasses import dataclass
 
 
